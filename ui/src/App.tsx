@@ -163,7 +163,7 @@ export function App() {
         <div className="hdr-brand"><img className="vsr" src={vsrLogo} alt="vLLM Semantic Router" />
           {lost && <p className="offline" role="status"><i className="pulse" aria-hidden="true" />Can't reach the engine. Retrying.</p>}
         </div>
-        <div className="hdr-title"><h1>Quick Bits</h1><p>One prompt, one iPhone app</p></div>
+        <div className="hdr-title"><h1>Quick Bits</h1><p>One prompt, one web app</p></div>
         <div className="hdr-actions">
           <div className="timer num" role="timer" aria-label="Build time">
             <span className="tl">{time?.round ? "Change time" : "Build time"}</span>

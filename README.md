@@ -9,11 +9,11 @@
 [![React 19](https://img.shields.io/badge/UI-React%2019-61DAFB?logo=react&logoColor=black)](ui/)
 [![License: not yet chosen](https://img.shields.io/badge/license-not%20yet%20chosen-lightgrey)](#license-and-credits)
 
-**One prompt in, one small iPhone app out, usually in under a minute. Two open models share the work, and you watch the router decide who does what.**
+**One prompt in, one small web app out, made for the phone, usually in under a minute. Two open models share the work, and you watch the router decide who does what.**
 
 ![A kanban board built from one sentence](docs/media/build.gif)
 
-Type "a kanban board with drag and drop". Quick Bits plans it, designs it, writes it, opens it in a hidden browser, tries every feature, fixes what fails, and hands you an app you can use in the phone on the page. Everything runs on one AMD MI300X, with no cloud API.
+Type "a kanban board with drag and drop". Quick Bits plans it, designs it, writes it, opens it in a hidden browser, tries every feature, fixes what fails, and hands you a web app you can use right away in the iPhone frame on the page. Everything runs on one AMD MI300X, with no cloud API.
 
 ## Why two models
 
@@ -37,7 +37,7 @@ The engine never names a model. It says what kind of step it is on, and the rout
 
 **Set your own rules in plain words.** "No blue anywhere", "Must have a reset button", "Friendly tone". Rules that cannot be checked are turned away. The rest are checked on the finished app and fixed if broken.
 
-**Use the app right there.** The phone is a real 402 x 812 point iPhone screen, and tapping, typing and dragging all work.
+**Use the app right there.** It runs in an iPhone-sized frame (402 x 812 points), and tapping, typing and dragging all work.
 
 ![Some of the 15 example apps](docs/media/apps.png)
 
@@ -101,4 +101,4 @@ All ports are open to this machine only. The routes, D3's questions, the prompts
 
 **This project's own license has not been chosen yet**, so no license file is included. Until one is added, all rights are reserved by the authors.
 
-Built with [vLLM Semantic Router](https://github.com/vllm-project/semantic-router), [vLLM](https://github.com/vllm-project/vllm), [Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8), [Muse Glimmer 1.5](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B), [Playwright](https://playwright.dev) and [Arc UI](https://uiarc.dev) components. The apps are web pages made for an iPhone, not native iOS apps. iPhone is a trademark of Apple Inc., which is not connected with this project.
+Built with [vLLM Semantic Router](https://github.com/vllm-project/semantic-router), [vLLM](https://github.com/vllm-project/vllm), [Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8), [Muse Glimmer 1.5](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B), [Playwright](https://playwright.dev) and [Arc UI](https://uiarc.dev) components. The apps are web apps designed for an iPhone screen, not native iOS apps. iPhone is a trademark of Apple Inc., which is not connected with this project.
