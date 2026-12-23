@@ -1,0 +1,4 @@
+# Only for development
+-r requirements.txt
+pytest
+pyyaml

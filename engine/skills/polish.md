@@ -1,0 +1,12 @@
+How to make it feel like an iPhone app:
+- Choosing between 2-4 things is a segmented control: a soft pill 36-44 px high holding equal parts, the chosen one lifted on the surface colour. On and off is a switch: 51 by 31 px, round, with a white knob that slides. A longer choice is a select.
+- An app with 2-4 separate views has a tab bar: position fixed, 12 px above var(--safe-bottom), a rounded pill with icons and 11 px labels, background color-mix(in srgb, var(--surface) 78%, transparent) with backdrop-filter: blur(20px). An app with one view has no tab bar.
+- A longer form or detail opens as a sheet from the bottom: position fixed, surface colour, top corners 28 px, a small grey grabber, the page behind it dimmed, closed by a Done or Cancel button at its top. It is hidden until it is asked for. One or two fields stay on the page.
+- Only the main action, the tab bar or Undo may be fixed at the bottom, never a reset button or a line of text, and never more than one of them. The main action of a long page is fixed there, within reach of the thumb. The page then gets enough padding-bottom so nothing hides behind it.
+- Everything fixed at the bottom keeps clear of the home indicator with padding-bottom: calc(var(--safe-bottom) + 12px). The page itself ends with padding-bottom: calc(var(--safe-bottom) + 24px).
+- Pressing: buttons shrink to scale(.97) and dim a little on :active, in 100 ms. Nothing depends on hover.
+- Fields have at least 16 px text, so the iPhone does not zoom in, and the right keyboard: inputmode decimal or numeric, enterkeyhint done.
+- Icons: small inline SVG, 22-24 px, viewBox 0 0 24 24, fill none, stroke currentColor, stroke-width 1.8, round caps. An icon-only button has an aria-label.
+- Errors say what to enter, in words, under the field. Deleting something offers Undo in a short bar above the bottom edge.
+- Motion: only transform and opacity, 200-300 ms, cubic-bezier(.32,.72,0,1). Respect prefers-reduced-motion. Keep room for results before they appear, so nothing jumps.
+- Use min-height: 100dvh. Never set a width in px above 370, and let long words wrap.

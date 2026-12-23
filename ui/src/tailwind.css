@@ -1,0 +1,125 @@
+/* Tailwind v4 + shadcn/ui bridge for the prompt-kit chat column (components/prompt-kit, components/ui).
+ *
+ * Arc stays the design system: foundation.css owns every colour, size, radius and motion token (light and dark), and
+ * Arc's own CSS modules are unlayered, so they always win over anything here. This file:
+ *  - loads Tailwind's theme + utilities only. No preflight: Arc's foundation and global.css already reset the page,
+ *    and preflight's element rules would fight Arc's components.
+ *  - removes Tailwind's raw palette, extra weights and shadows (Arc: semantic colours only, weights 400 / 500 only,
+ *    shadows only on floating layers), so a stray `bg-blue-500` or `font-bold` simply does not exist.
+ *  - maps shadcn's colour roles onto Arc's semantic tokens. Utilities resolve to var(--arc-token) at runtime, so dark
+ *    mode (data-theme="dark" on <html>) and the accent (data-accent) follow Arc with no second set of values.
+ *    Note the one naming clash: shadcn's "accent" is a hover wash, Arc's --accent is the brand accent. Here
+ *    `bg-accent` = Arc's --hover; Arc's accent is `bg-highlight` / `text-highlight`.
+ *  - defines the raw shadcn variables (--primary, --muted-foreground ...) for components that read them in inline
+ *    styles (prompt-kit text-shimmer). --background, --foreground and --border already exist in Arc with the same
+ *    meaning; --accent is deliberately not redefined. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "./";
+
+/* Dark mode is Arc's attribute, not the media query. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-*: initial;
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --animate-*: initial;
+  --animate-spin: spin 0.8s linear infinite;
+  --animate-collapsible-down: collapsible-down var(--duration-standard) var(--ease-enter);
+  --animate-collapsible-up: collapsible-up var(--duration-fast) var(--ease-exit);
+}
+
+/* shadcn roles -> Arc tokens (inline: the utility uses the Arc variable directly). */
+@theme inline {
+  --font-sans: var(--font-body);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--surface-raised);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --color-secondary: var(--surface-muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--surface-muted);
+  --color-muted-foreground: var(--text-secondary);
+  --color-accent: var(--hover);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--danger);
+  --color-border: var(--border);
+  --color-input: var(--border-strong);
+  --color-ring: var(--accent);
+  /* Arc names, for the few places a chat piece needs them directly. */
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-raised: var(--surface-raised);
+  --color-chrome: var(--chrome);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+  --color-faint: var(--text-muted);
+  --color-subtle: var(--text-secondary);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-highlight: var(--accent);
+  --color-highlight-strong: var(--accent-strong);
+  --color-highlight-subtle: var(--accent-subtle);
+  --color-highlight-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  /* Arc radii (the app's density tuning in global.css: control 10, panel 14, surface 16). */
+  --radius-sm: 6px;
+  --radius-md: calc(var(--radius-control) - 2px);
+  --radius-lg: var(--radius-control);
+  --radius-xl: var(--radius-panel);
+  --radius-2xl: var(--radius-surface);
+  --radius-3xl: var(--radius-surface);
+}
+
+@layer base {
+  :root {
+    --radius: var(--radius-control);
+    --card: var(--surface);
+    --card-foreground: var(--foreground);
+    --popover: var(--surface-raised);
+    --popover-foreground: var(--foreground);
+    --primary: var(--foreground);
+    --primary-foreground: var(--background);
+    --secondary: var(--surface-muted);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--surface-muted);
+    --muted-foreground: var(--text-secondary);
+    --destructive: var(--danger);
+    --input: var(--border-strong);
+    --ring: var(--accent);
+  }
+  /* Tailwind's `border` utility sets width and style; the colour defaults to Arc's hairline. */
+  *, ::before, ::after { border-color: var(--border); }
+}
+
+@keyframes collapsible-down { from { height: 0; opacity: 0; } to { height: var(--radix-collapsible-content-height); opacity: 1; } }
+@keyframes collapsible-up { from { height: var(--radix-collapsible-content-height); opacity: 1; } to { height: 0; opacity: 0; } }
+@keyframes shimmer { from { background-position: 100% center; } to { background-position: 0% center; } }
+@keyframes pk-dots { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="button"] { transition: none !important; }
+  .animate-spin { animation: none !important; }
+  .animate-collapsible-down, .animate-collapsible-up,
+  [class*="animate-[shimmer"], [class*="animate-[pk-dots"] { animation: none !important; }
+  [class*="animate-[shimmer"] { color: var(--text-secondary) !important; background: none !important; }
+}
+
+/* Floating layers of the chat column (hover cards): fade + rise a few pixels, like Arc's popover. */
+@keyframes pk-pop-in { from { opacity: 0; transform: translateY(3px) scale(.98); } to { opacity: 1; transform: none; } }
+.pk-pop[data-state="open"] { animation: pk-pop-in var(--duration-fast) var(--ease-enter); }
+@media (prefers-reduced-motion: reduce) { .pk-pop[data-state="open"] { animation: none; } }

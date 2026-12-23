@@ -1,0 +1,14 @@
+How to build it:
+- HTML: one h1 inside main, then sections. Real button, label, input, select and form elements. Give the elements people use an id.
+- body is a plain block, never flex or grid. One main holds everything, with 16 px side padding, max-width 480px and margin 0 auto.
+- Show and hide things with the hidden attribute only.
+- JavaScript: one state object and one render() that draws the page from it. Handlers change the state, then call render(). Call render() once at the start.
+- Put user text on the page with textContent, never innerHTML.
+- Read numbers with Number(), check them, and show a short message next to the field. NaN, Infinity, undefined and null never reach the page. Format numbers for people.
+- An empty message sits next to the form or button that fills the list. It never replaces it.
+- Lists: one listener on the container, and data-id on each row.
+- Timers: on start, first clear the old interval, then set endsAt = Date.now() + remaining, then start the new interval. Each tick works out remaining = endsAt - Date.now(). Pause stores remaining.
+- Drawing again never replaces the button or field in use, or the press is lost: change its text, or switch two icons with hidden, instead of setting innerHTML.
+- Drag and drop: pointer events with touch-action: none, plus a small button that does the same.
+- Enter submits, Escape closes. Pressing a button twice does no harm.
+- Games: keep the rules in small functions that take the state and return an answer, apart from the drawing.

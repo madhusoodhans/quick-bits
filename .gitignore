@@ -1,0 +1,21 @@
+# state of this machine
+data/
+logs/
+local/
+results/*
+!results/README.md
+!results/*.txt
+.venv*/
+__pycache__/
+.pytest_cache/
+# vLLM-SR state (holds service credentials) and the D3 model it downloads
+router/.vllm-sr/
+router/.sr-bench/
+router/models/
+router/config.yaml
+# built by install.sh
+web/
+node_modules/
+.env
+*.pem
+*.key

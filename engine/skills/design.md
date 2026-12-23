@@ -1,0 +1,12 @@
+How to make it look good on an iPhone:
+- It is an app, not a website: no page header with a logo, no hero, no footer, no links, no explanation of what the app does.
+- Large title at the top left: 34 px, weight 700, letter-spacing -0.02em, 8 px from the top. Side margins are 16 px everywhere. On wider screens the app stays one column, at most 480 px, centred.
+- One thing matters most on the screen (the result, the timer, the board). Make it clearly the largest. It is in view without scrolling.
+- Space comes in steps of 4, 8, 12, 16, 24 and 32 px. Related things sit 8 px apart, groups 24 px.
+- Type: text 17 px, secondary text 15 px, small labels 13 px and nothing smaller. Section titles 20 px at weight 600. Line height 1.35 for text, 1.1 for big numbers. Numbers that change use font-variant-numeric: tabular-nums.
+- Content sits in grouped cards like in iPhone Settings: surface colour on the page background, radius var(--radius), rows at least 48 px high with a hairline between them that starts at the text. No border around cards, no card inside a card.
+- Everything a finger touches is at least 44 px high and 44 px wide, with 8 px between two targets.
+- One filled accent button for the main action, 50 px high, 17 px at weight 600, as wide as the content. Every other button is quiet: soft colour or plain accent text.
+- Selected, done, right and wrong states show by a mark or word as well as by colour.
+- Good example data beats an empty screen when the app allows it. Empty lists say what to do next.
+- Never: gradients, glow, emoji, a wall of text, more than one accent colour, tables, layouts side by side that need a wide screen.

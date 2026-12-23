@@ -1,0 +1,3 @@
+   60 s  finished {'qwen4': 47, 'glimmer': 32}  errors 0
+  120 s  finished {'qwen4': 100, 'glimmer': 68}  errors 0
+FREEZE in glimmer, qwen4 {'qwen4': 105, 'glimmer': 72} errors 0 []
